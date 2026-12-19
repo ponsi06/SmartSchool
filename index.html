@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartSchool | Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- MENU LATERALE -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <span class="logo-icon">S</span>
+                <span>SmartSchool</span>
+            </div>
+
+            <p class="menu-title">MENU PRINCIPALE</p>
+
+            <nav>
+                <a href="#dashboard" class="nav-link active">
+                    <span>▦</span> Dashboard
+                </a>
+
+                <a href="#prenotazioni" class="nav-link">
+                    <span>▣</span> Prenotazioni
+                </a>
+
+                <a href="#risorse" class="nav-link">
+                    <span>⌂</span> Risorse scolastiche
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <span class="status-dot"></span>
+                Sistema operativo
+            </div>
+
+        </aside>
+
+        <!-- CONTENUTO PRINCIPALE -->
+        <main class="main-content" id="dashboard">
+
+            <header class="topbar">
+                <div>
+                    <p class="welcome">GESTIONE SCOLASTICA</p>
+                    <h1>Dashboard</h1>
+                </div>
+
+                <div class="user-profile">
+                    <div class="avatar">AD</div>
+                    <div>
+                        <strong>Amministratore</strong>
+                        <small>Responsabile scuola</small>
+                    </div>
+                </div>
+            </header>
+
+            <section class="intro">
+                <div>
+                    <h2>Benvenuto su SmartSchool!</h2>
+                    <p>Gestisci le risorse scolastiche in modo semplice e organizzato.</p>
+                </div>
+                <span class="intro-icon">🎓</span>
+            </section>
+
+            <!-- STATISTICHE -->
+            <section class="statistics">
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">▣</div>
+                    <p>Risorse totali</p>
+                    <h2>12</h2>
+                    <small>Disponibili nel sistema</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">✓</div>
+                    <p>Risorse disponibili</p>
+                    <h2>8</h2>
+                    <small>Attualmente libere</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">◷</div>
+                    <p>Prenotazioni attive</p>
+                    <h2>4</h2>
+                    <small>Occupazioni registrate</small>
+                </div>
+
+            </section>
+
+            <!-- PRENOTAZIONI -->
+            <section class="content-section" id="prenotazioni">
+
+                <div class="section-header">
+                    <div>
+                        <h2>Prenotazioni recenti</h2>
+                        <p>Panoramica delle ultime prenotazioni registrate.</p>
+                    </div>
+
+                    <button class="secondary-button">
+                        Visualizza tutte
+                    </button>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Risorsa</th>
+                                <th>Prenotato da</th>
+                                <th>Data</th>
+                                <th>Orario</th>
+                                <th>Stato</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>Laboratorio Informatica</td>
+                                <td>Prof. Rossi</td>
+                                <td>19/12/2026</td>
+                                <td>09:00 - 11:00</td>
+                                <td><span class="badge confirmed">Confermata</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>Aula Magna</td>
+                                <td>Prof.ssa Bianchi</td>
+                                <td>19/12/2026</td>
+                                <td>11:00 - 13:00</td>
+                                <td><span class="badge pending">In attesa</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>Laboratorio Linguistico</td>
+                                <td>Prof. Verdi</td>
+                                <td>20/12/2026</td>
+                                <td>10:00 - 12:00</td>
+                                <td><span class="badge confirmed">Confermata</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+            <!-- RISORSE -->
+            <section class="content-section" id="risorse">
+
+                <div class="section-header">
+                    <div>
+                        <h2>Risorse scolastiche</h2>
+                        <p>Alcune delle risorse presenti nell'istituto.</p>
+                    </div>
+                </div>
+
+                <div class="resource-grid">
+
+                    <div class="resource-card">
+                        <span class="resource-emoji">💻</span>
+                        <h3>Laboratorio Informatica</h3>
+                        <p>Postazioni computer e attrezzature digitali.</p>
+                        <span class="badge available">Disponibile</span>
+                    </div>
+
+                    <div class="resource-card">
+                        <span class="resource-emoji">🔬</span>
+                        <h3>Laboratorio Scienze</h3>
+                        <p>Strumenti e materiali scientifici.</p>
+                        <span class="badge available">Disponibile</span>
+                    </div>
+
+                    <div class="resource-card">
+                        <span class="resource-emoji">🎤</span>
+                        <h3>Aula Magna</h3>
+                        <p>Spazio per riunioni e conferenze.</p>
+                        <span class="badge occupied">Occupata</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <footer>
+                SmartSchool © 2026 - Sistema di gestione scolastica
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="js/risorse.js"></script>
+    <script src="js/prenotazioni.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>
