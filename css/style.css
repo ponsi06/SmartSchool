@@ -446,3 +446,104 @@ footer {
     }
 
 }
+
+
+/* MODULO PRENOTAZIONI */
+
+.booking-form {
+    background: white;
+    padding: 25px;
+    border: 1px solid #e9edf3;
+    border-radius: 11px;
+    margin-bottom: 35px;
+    max-width: 750px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: bold;
+    color: #43516a;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dce2eb;
+    border-radius: 7px;
+    font-size: 13px;
+    background: white;
+    color: #202b3c;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #3978e8;
+    box-shadow: 0 0 0 3px #3978e81a;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.primary-button {
+    background: #3478df;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 13px 20px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.primary-button:hover {
+    background: #245fbd;
+}
+
+.booking-list-header {
+    margin-top: 30px;
+}
+
+.cancel-button {
+    background: #ffe8e8;
+    color: #c83d3d;
+    border: none;
+    border-radius: 6px;
+    padding: 7px 10px;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.cancel-button:hover {
+    background: #ffd5d5;
+}
+
+#messaggioPrenotazione {
+    margin-top: 15px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+@media (max-width: 600px) {
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .booking-form {
+        padding: 18px;
+    }
+}

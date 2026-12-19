@@ -75,81 +75,110 @@
                 <div class="stat-card">
                     <div class="stat-icon blue">▣</div>
                     <p>Risorse totali</p>
-                    <h2>12</h2>
+                    <h2>0</h2>
                     <small>Disponibili nel sistema</small>
                 </div>
 
                 <div class="stat-card">
                     <div class="stat-icon green">✓</div>
                     <p>Risorse disponibili</p>
-                    <h2>8</h2>
+                    <h2>0</h2>
                     <small>Attualmente libere</small>
                 </div>
 
                 <div class="stat-card">
                     <div class="stat-icon orange">◷</div>
                     <p>Prenotazioni attive</p>
-                    <h2>4</h2>
+                    <h2>0</h2>
                     <small>Occupazioni registrate</small>
                 </div>
 
             </section>
 
-            <!-- PRENOTAZIONI -->
-            <section class="content-section" id="prenotazioni">
 
-                <div class="section-header">
-                    <div>
-                        <h2>Prenotazioni recenti</h2>
-                        <p>Panoramica delle ultime prenotazioni registrate.</p>
-                    </div>
+<!-- PRENOTAZIONI -->
+<section class="content-section" id="prenotazioni">
 
-                    <button class="secondary-button">
-                        Visualizza tutte
-                    </button>
-                </div>
+    <div class="section-header">
+        <div>
+            <h2>Nuova prenotazione</h2>
+            <p>Compila il modulo per prenotare una risorsa scolastica.</p>
+        </div>
+    </div>
 
-                <div class="table-container">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Risorsa</th>
-                                <th>Prenotato da</th>
-                                <th>Data</th>
-                                <th>Orario</th>
-                                <th>Stato</th>
-                            </tr>
-                        </thead>
+    <form id="formPrenotazione" class="booking-form">
 
-                        <tbody>
-                            <tr>
-                                <td>Laboratorio Informatica</td>
-                                <td>Prof. Rossi</td>
-                                <td>19/12/2026</td>
-                                <td>09:00 - 11:00</td>
-                                <td><span class="badge confirmed">Confermata</span></td>
-                            </tr>
+        <div class="form-group">
+            <label for="risorsa">Risorsa scolastica</label>
+            <select id="risorsa" required>
+                <option value="">Seleziona una risorsa</option>
+            </select>
+        </div>
 
-                            <tr>
-                                <td>Aula Magna</td>
-                                <td>Prof.ssa Bianchi</td>
-                                <td>19/12/2026</td>
-                                <td>11:00 - 13:00</td>
-                                <td><span class="badge pending">In attesa</span></td>
-                            </tr>
+        <div class="form-group">
+            <label for="nome">Nome del docente</label>
+            <input
+                type="text"
+                id="nome"
+                placeholder="Es. Mario Rossi"
+                maxlength="60"
+                required
+            >
+        </div>
 
-                            <tr>
-                                <td>Laboratorio Linguistico</td>
-                                <td>Prof. Verdi</td>
-                                <td>20/12/2026</td>
-                                <td>10:00 - 12:00</td>
-                                <td><span class="badge confirmed">Confermata</span></td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
+        <div class="form-group">
+            <label for="data">Data prenotazione</label>
+            <input type="date" id="data" required>
+        </div>
 
-            </section>
+        <div class="form-row">
+
+            <div class="form-group">
+                <label for="inizio">Ora di inizio</label>
+                <input type="time" id="inizio" required>
+            </div>
+
+            <div class="form-group">
+                <label for="fine">Ora di fine</label>
+                <input type="time" id="fine" required>
+            </div>
+
+        </div>
+
+        <button type="submit" class="primary-button">
+            + Conferma prenotazione
+        </button>
+
+        <p id="messaggioPrenotazione" role="status" aria-live="polite"></p>
+
+    </form>
+
+    <div class="section-header booking-list-header">
+        <div>
+            <h2>Prenotazioni registrate</h2>
+            <p>Elenco delle prenotazioni presenti nel sistema.</p>
+        </div>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Risorsa</th>
+                    <th>Prenotato da</th>
+                    <th>Data</th>
+                    <th>Orario</th>
+                    <th>Stato</th>
+                    <th>Azione</th>
+                </tr>
+            </thead>
+
+            <tbody id="tabellaPrenotazioni">
+            </tbody>
+        </table>
+    </div>
+
+</section>
 
             <!-- RISORSE -->
             <section class="content-section" id="risorse">
