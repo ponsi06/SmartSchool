@@ -180,42 +180,102 @@
 
 </section>
 
-            <!-- RISORSE -->
-            <section class="content-section" id="risorse">
 
-                <div class="section-header">
-                    <div>
-                        <h2>Risorse scolastiche</h2>
-                        <p>Alcune delle risorse presenti nell'istituto.</p>
-                    </div>
-                </div>
+<!-- GESTIONE RISORSE -->
+<section class="content-section" id="risorse">
 
-                <div class="resource-grid">
+    <div class="section-header">
+        <div>
+            <h2>Gestione risorse scolastiche</h2>
+            <p>Visualizza, cerca e gestisci le risorse dell'istituto.</p>
+        </div>
+    </div>
 
-                    <div class="resource-card">
-                        <span class="resource-emoji">💻</span>
-                        <h3>Laboratorio Informatica</h3>
-                        <p>Postazioni computer e attrezzature digitali.</p>
-                        <span class="badge available">Disponibile</span>
-                    </div>
+    <!-- RICERCA E FILTRI -->
+    <div class="resource-filters">
 
-                    <div class="resource-card">
-                        <span class="resource-emoji">🔬</span>
-                        <h3>Laboratorio Scienze</h3>
-                        <p>Strumenti e materiali scientifici.</p>
-                        <span class="badge available">Disponibile</span>
-                    </div>
+        <input
+            type="search"
+            id="cercaRisorsa"
+            placeholder="Cerca una risorsa..."
+        >
 
-                    <div class="resource-card">
-                        <span class="resource-emoji">🎤</span>
-                        <h3>Aula Magna</h3>
-                        <p>Spazio per riunioni e conferenze.</p>
-                        <span class="badge occupied">Occupata</span>
-                    </div>
+        <select id="filtroTipo">
+            <option value="Tutte">Tutte le categorie</option>
+            <option value="Laboratorio">Laboratori</option>
+            <option value="Aula speciale">Aule speciali</option>
+            <option value="Attrezzatura">Attrezzature</option>
+        </select>
 
-                </div>
+    </div>
 
-            </section>
+    <!-- ELENCO RISORSE -->
+    <div class="resource-grid" id="elencoRisorse"></div>
+
+    <!-- AGGIUNTA RISORSA -->
+    <div class="resource-add-section">
+
+        <h2>Aggiungi una nuova risorsa</h2>
+        <p>Inserisci le informazioni della nuova risorsa scolastica.</p>
+
+        <form id="formRisorsa" class="booking-form">
+
+            <div class="form-group">
+                <label for="nomeRisorsa">Nome risorsa</label>
+                <input
+                    type="text"
+                    id="nomeRisorsa"
+                    placeholder="Es. Laboratorio di Fisica"
+                    maxlength="60"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="tipoRisorsa">Categoria</label>
+                <select id="tipoRisorsa" required>
+                    <option value="Laboratorio">Laboratorio</option>
+                    <option value="Aula speciale">Aula speciale</option>
+                    <option value="Attrezzatura">Attrezzatura</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="descrizioneRisorsa">Descrizione</label>
+                <input
+                    type="text"
+                    id="descrizioneRisorsa"
+                    placeholder="Descrizione della risorsa"
+                    maxlength="150"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="capacitaRisorsa">Capacità / quantità</label>
+                <input
+                    type="number"
+                    id="capacitaRisorsa"
+                    min="1"
+                    max="500"
+                    value="20"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="primary-button">
+                + Aggiungi risorsa
+            </button>
+
+            <p id="messaggioRisorsa" role="status" aria-live="polite"></p>
+
+        </form>
+
+    </div>
+
+</section>
+
+
 
             <footer>
                 SmartSchool © 2026 - Sistema di gestione scolastica

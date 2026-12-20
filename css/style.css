@@ -547,3 +547,101 @@ footer {
         padding: 18px;
     }
 }
+
+
+/* GESTIONE RISORSE */
+
+.resource-filters {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.resource-filters input,
+.resource-filters select {
+    padding: 12px;
+    border: 1px solid #dce2eb;
+    background: white;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.resource-filters input {
+    flex: 1;
+    min-width: 0;
+}
+
+.resource-filters select {
+    min-width: 190px;
+}
+
+.resource-add-section {
+    margin-top: 40px;
+}
+
+.resource-add-section h2 {
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+.resource-add-section > p {
+    color: #8792a3;
+    font-size: 12px;
+    margin-bottom: 18px;
+}
+
+.resource-add-section .booking-form {
+    margin-bottom: 0;
+}
+
+.resource-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.resource-card .resource-description {
+    min-height: 38px;
+}
+
+.resource-card .resource-capacity {
+    color: #63738a;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.resource-card .delete-resource {
+    margin-top: 14px;
+    background: #ffe8e8;
+    color: #c83d3d;
+    border: none;
+    padding: 9px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.resource-card .delete-resource:hover {
+    background: #ffd5d5;
+}
+
+.resource-empty {
+    background: white;
+    border: 1px solid #e9edf3;
+    border-radius: 10px;
+    padding: 25px;
+    color: #8490a2;
+    font-size: 13px;
+    grid-column: 1 / -1;
+}
+
+@media (max-width: 600px) {
+    .resource-filters {
+        flex-direction: column;
+    }
+
+    .resource-filters select {
+        width: 100%;
+    }
+}

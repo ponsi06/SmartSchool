@@ -210,3 +210,174 @@ caricaRisorse();
 impostaDataMinima();
 aggiornaTabella();
 aggiornaStatistiche();
+
+
+// =====================================
+// GESTIONE DINAMICA DELLE RISORSE
+// =====================================
+
+const elencoRisorse = document.getElementById("elencoRisorse");
+const formRisorsa = document.getElementById("formRisorsa");
+const ricercaRisorsa = document.getElementById("cercaRisorsa");
+const filtroTipo = document.getElementById("filtroTipo");
+const messaggioRisorsa = document.getElementById("messaggioRisorsa");
+
+// Visualizza le risorse
+function mostraRisorse() {
+
+    const ricerca = ricercaRisorsa.value.toLowerCase().trim();
+    const categoria = filtroTipo.value;
+
+    const risorse = sistema.recuperaRisorse();
+
+    const filtrate = risorse.filter(r => {
+
+        const corrispondeNome =
+            r.nome.toLowerCase().includes(ricerca);
+
+        const corrispondeCategoria =
+            categoria === "Tutte" || r.tipo === categoria;
+
+        return corrispondeNome && corrispondeCategoria;
+    });
+
+    if (filtrate.length === 0) {
+        elencoRisorse.innerHTML = `
+            <div class="resource-empty">
+                Nessuna risorsa trovata.
+            </div>
+        `;
+        return;
+    }
+
+    elencoRisorse.innerHTML = filtrate.map(r => {
+
+        let emoji = "📦";
+
+        if (r.tipo === "Laboratorio") emoji = "💻";
+        if (r.tipo === "Aula speciale") emoji = "🏫";
+
+        return `
+            <div class="resource-card">
+
+                <span class="resource-emoji">${emoji}</span>
+
+                <h3>${proteggiTesto(r.nome)}</h3>
+
+                <span class="badge available">
+                    ${proteggiTesto(r.tipo)}
+                </span>
+
+                <p class="resource-description">
+                    ${proteggiTesto(r.descrizione)}
+                </p>
+
+                <p class="resource-capacity">
+                    Capacità / quantità: ${r.capacita}
+                </p>
+
+                <button
+                    class="delete-resource"
+                    data-id="${r.id}">
+                    Elimina risorsa
+                </button>
+
+            </div>
+        `;
+
+    }).join("");
+}
+
+// Aggiorna il menu delle prenotazioni
+function aggiornaMenuRisorse() {
+
+    const valorePrecedente = selettoreRisorsa.value;
+
+    selettoreRisorsa.innerHTML = `
+        <option value="">Seleziona una risorsa</option>
+    `;
+
+    sistema.recuperaRisorse().forEach(r => {
+
+        const opzione = document.createElement("option");
+
+        opzione.value = r.id;
+        opzione.textContent = r.nome;
+
+        selettoreRisorsa.appendChild(opzione);
+    });
+
+    if ([...selettoreRisorsa.options].some(
+        o => o.value === valorePrecedente
+    )) {
+        selettoreRisorsa.value = valorePrecedente;
+    }
+}
+
+// Aggiunta nuova risorsa
+formRisorsa.addEventListener("submit", function(evento) {
+
+    evento.preventDefault();
+
+    const dati = {
+        nome: document.getElementById("nomeRisorsa").value,
+        tipo: document.getElementById("tipoRisorsa").value,
+        descrizione: document.getElementById("descrizioneRisorsa").value,
+        capacita: document.getElementById("capacitaRisorsa").value
+    };
+
+    const risultato = sistema.aggiungiRisorsa(dati);
+
+    messaggioRisorsa.textContent = risultato.messaggio;
+
+    messaggioRisorsa.style.color = risultato.successo
+        ? "#23945f"
+        : "#d34b4b";
+
+    if (risultato.successo) {
+
+        formRisorsa.reset();
+
+        mostraRisorse();
+        aggiornaMenuRisorse();
+        aggiornaStatistiche();
+    }
+
+});
+
+// Eliminazione risorse
+elencoRisorse.addEventListener("click", function(evento) {
+
+    const pulsante = evento.target.closest(".delete-resource");
+
+    if (!pulsante) return;
+
+    const conferma = confirm(
+        "Vuoi davvero eliminare questa risorsa?"
+    );
+
+    if (!conferma) return;
+
+    const risultato = sistema.eliminaRisorsa(
+        pulsante.dataset.id
+    );
+
+    alert(risultato.messaggio);
+
+    if (risultato.successo) {
+        mostraRisorse();
+        aggiornaMenuRisorse();
+        aggiornaStatistiche();
+    }
+
+});
+
+// Ricerca in tempo reale
+ricercaRisorsa.addEventListener("input", mostraRisorse);
+
+// Filtro categorie
+filtroTipo.addEventListener("change", mostraRisorse);
+
+// Avvio gestione risorse
+mostraRisorse();
+aggiornaMenuRisorse();
